@@ -15,7 +15,7 @@ Planejador interativo do workshop **Temporada 2027 – O ano da virada** da Mais
 
 - Os dados ficam salvos no navegador de quem preenche (`localStorage`).
 - O PDF é gerado no navegador com [html2canvas](https://html2canvas.hertzen.com/) e [jsPDF](https://github.com/parallax/jsPDF), carregados do cdnjs na hora do clique.
-- O botão de download usa a capacidade `downloads` dos artifacts do Claude. Aberto fora do Claude, o botão "Copiar resumo" continua funcionando, mas o download do PDF precisa dessa capacidade.
+- O PDF baixa em qualquer navegador: dentro do Claude usa a capacidade `downloads` dos artifacts e fora dele faz o download normal do navegador.
 - Fonte: Mona Sans (Google Fonts). Cores: grafite `#343331`, creme `#FAF0D7`, laranja `#FD5F00`.
 
 ## Referências de mercado usadas
@@ -23,6 +23,7 @@ Planejador interativo do workshop **Temporada 2027 – O ano da virada** da Mais
 - Evasão: 40% a 60% da base por ano (ACAD Brasil), cerca de 4% a 7% ao mês.
 - Experimental → matrícula: 19% sem acompanhamento, 38% com processo estruturado (Fitness Business Pro 2024).
 
-## Versão publicada
+## Links
 
-https://claude.ai/artifact/FCeZz8Scrp92y24gDBDepa
+- Pelo GitHub Pages (depois de ativado em Settings → Pages, branch `main`, pasta `/ (root)`): https://startarget-finance.github.io/maisalunos/planejador-temporada-2027/
+- No Claude: https://claude.ai/artifact/FCeZz8Scrp92y24gDBDepa

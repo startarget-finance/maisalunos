@@ -457,7 +457,7 @@ function pages(){const R=calc(),N=R.tf.mt,nm=esc(S.nome||"Meu negócio"),mx=Math
  return{fixed:[p1,p2],tq,foot};
 }
 const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){}})();
+let dl=null;(async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}})();
 $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relatório…";
  try{if(!window.html2canvas)await load("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
   if(!window.jspdf)await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
@@ -473,7 +473,7 @@ $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relat
    if(i)d.addPage();d.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)}
   rep.innerHTML="";
   const blob=d.output("blob"),fn="Plano Temporada 2027 - "+(S.nome||"meu negocio").replace(/[^\p{L}\d .-]/gu,"").trim()+".pdf";
-  if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else m.textContent="O download não está disponível nesta visualização. Use “Copiar resumo”.";
+  if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent="PDF baixado. Confira a pasta de downloads."}
  }catch(e){$("rep").innerHTML="";m.textContent=e?.code=="declined"?"Download cancelado.":"Não foi possível gerar o PDF agora. Use “Copiar resumo”."}};
 all();
 }
