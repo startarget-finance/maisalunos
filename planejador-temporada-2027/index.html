@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejador Temporada 2027</title>
+<meta name="claude:search" content="Planejador interativo de metas para academias, boxes e escolas de luta montarem o plano de 2027 por trimestre. A pessoa faz o raio-x de hoje com taxas de conversão e evasão ajustáveis, define a meta e a página projeta matrículas, leads, investimento, ofertas e ações por trimestre, gerando um relatório completo em PDF. Visual grafite, creme e laranja, com gráfico de projeção mês a mês.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: treinador de vestiário com prancheta: direto, energético, profissional.
+   IDEA: a prancheta de temporada de um time: raio-x e meta, ofertas, plano de jogo por trimestre.
+   PICTURE: a curva de alunos mês a mês subindo até a meta, contra a sombra do "se nada mudar".
+   COLOUR+TYPE: identidade Mais Alunos: grafite #343331, creme #FAF0D7, laranja #FD5F00; Mona Sans expandida black nos títulos.
+   LAYOUT: faixa grafite no topo com resultado ao vivo; etapas em faixas; hoje e meta lado a lado. */
+:root{color-scheme:light dark;--bg:light-dark(#FAF0D7,#21201e);--card:light-dark(#fffaf0,#2c2b29);--ink:light-dark(#343331,#FAF0D7);--mut:light-dark(#6d6a64,#b9b2a2);--line:light-dark(#e6dcc3,#45433f);--or:#FD5F00;--gr:#343331;--ok:light-dark(#2f7a3a,#7fd08b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-variation-settings:"wdth" 125;font-weight:900;line-height:1.05;margin:0;text-wrap:balance;text-transform:lowercase}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--or);background:var(--or);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gr);color:#FAF0D7;position:relative;overflow:hidden}
+.hero svg.sw{position:absolute;right:-60px;top:-40px;width:520px;height:420px;opacity:.9;pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;position:relative}
+.hero h1{font-size:clamp(44px,7vw,88px);color:#fff}.hero h1 span{color:var(--or);display:block}
+.tag{font-size:14px;font-weight:700;color:var(--or);margin-bottom:12px}
+.hero p{max-width:52ch;color:#e9e1cc}
+.hero input,.hero select{background:#2a2927;border-color:#55524c;color:#fff}.hero label{color:#cfc7b3}
+.meta2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:18px}
+.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#2a2927;border-radius:14px;padding:14px}.tile b{display:block;font-size:clamp(22px,2.3vw,32px);font-variation-settings:"wdth" 125;font-weight:900;color:#fff;line-height:1.1}.tile small{color:#cfc7b3;font-size:13px}
+.tile.hot{background:var(--or)}.tile.hot small{color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.exbar{margin-top:14px;font-size:14px;color:#ffd2b5;min-height:20px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px}.nav a:hover{background:var(--card)}
+.nav a i{font-style:normal;color:var(--or);margin-right:4px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero svg.sw{opacity:.35}}
+@media(max-width:600px){.live{grid-template-columns:1fr 1fr}.live .tile:first-child{grid-column:1/-1}.meta2{grid-template-columns:1fr}}
+</style>
+<header class="hero band">
+<svg class="sw" viewBox="0 0 520 420" aria-hidden="true"><path d="M520 40C380 60 250 150 210 420" fill="none" stroke="#FD5F00" stroke-width="2"/><path d="M520 90C400 110 300 190 270 420" fill="none" stroke="#FD5F00" stroke-width="1" opacity=".6"/><path d="M520 0C420 0 330 40 300 110C360 60 440 40 520 40Z" fill="#FD5F00"/></svg>
+<div class="wrap hgrid">
+ <div>
+  <div class="tag">Mais Alunos · Workshop</div>
+  <h1>temporada <span>2027</span></h1>
+  <p>O plano do ano da virada, trimestre por trimestre. Faça o raio-x de hoje, defina a meta e o planejador projeta o resto com você.</p>
+  <div class="meta2">
+   <div><label for="nome">Nome do negócio</label><input id="nome" data-k="nome" placeholder="Ex.: Academia Exemplo"></div>
+   <div><label for="seg">Segmento</label><select id="seg" data-k="seg"><option value="academia">Academia</option><option value="lutas">Jiu-jitsu / lutas</option><option value="cross">CrossFit / funcional</option><option value="studio">Studio / pilates</option></select></div>
+  </div>
+ </div>
+ <div>
+  <div class="live">
+   <div class="tile hot"><small>Matrículas por mês para bater a meta</small><b class="num" id="lvN">0</b></div>
+   <div class="tile"><small>Meta de alunos dez/2027</small><b class="num" id="lvM">0</b></div>
+   <div class="tile"><small>Faturamento 2027</small><b class="num" id="lvF">0</b></div>
+  </div>
+  <div class="acts"><button class="btn" id="bEx">Ver exemplo</button><button class="btn ghost" id="bNew" style="color:#fff">Começar o meu plano</button></div>
+  <div class="exbar" id="exbar"></div>
+ </div>
+</div>
+</header>
+<nav class="nav" aria-label="Etapas"><a href="#raio-x"><i>1</i>Raio-x e meta</a><a href="#ofertas"><i>2</i>Ofertas</a><a href="#trimestres"><i>3</i>Trimestres</a><a href="#painel"><i>4</i>Painel e PDF</a></nav>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.shead{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}.shead .n{font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(34px,5vw,54px);color:var(--or);line-height:1}
+.sub{color:var(--mut);max-width:72ch;margin:6px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;align-content:start}
+.box.goal{border-color:var(--or)}
+.box h3 em{font-style:normal;color:var(--or)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rate{display:grid;gap:6px}#rH,#rM{display:grid;gap:18px}
+.rrow{display:flex;gap:10px;align-items:center}
+.rrow input[type=range]{flex:1;min-height:32px;padding:0;border:0;background:transparent;accent-color:var(--or)}
+.pct{display:flex;align-items:center;gap:4px;width:96px;flex:none}.pct input{padding:8px;text-align:right}.pct span{font-weight:700}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{font:inherit;font-size:13px;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px}
+.pchip.on{border-color:var(--or);background:color-mix(in srgb,var(--or) 14%,transparent);font-weight:700}
+.ref{font-size:13px;color:var(--mut)}.ref b{color:var(--ink)}
+.derived{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+.derived div{font-size:14px;color:var(--mut)}.derived b{display:block;font-size:20px;color:var(--ink);font-variation-settings:"wdth" 115;font-weight:900}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.o{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.o small{display:block;color:var(--mut);font-size:13px}.o b{font-size:clamp(20px,2.4vw,28px);font-variation-settings:"wdth" 115;font-weight:900}
+.o.or{background:var(--or);color:#fff;border-color:var(--or)}.o.or small{color:#fff}
+.tip{margin-top:12px;padding:12px 14px;border-left:4px solid var(--or);background:color-mix(in srgb,var(--or) 9%,transparent);border-radius:0 10px 10px 0;font-size:15px}
+.copy{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:var(--or);cursor:pointer;padding:4px 0;min-height:32px;text-align:left}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.out{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.f2{grid-template-columns:1fr}}
+</style>
+<section class="sec band" id="raio-x"><div class="wrap">
+ <div class="shead"><span class="n">1</span><div><h2>raio-x e meta</h2><p class="sub">À esquerda, como você está hoje (média dos últimos 3 meses). À direita, onde quer chegar em dezembro de 2027. Ajuste as taxas pelas barras ou pelos atalhos: a projeção se refaz na hora.</p></div></div>
+ <div class="duo">
+  <div class="box">
+   <h3>hoje <em>· 2026</em></h3>
+   <div class="f2">
+    <div><label for="h1">Alunos ativos</label><input id="h1" type="number" min="0" inputmode="numeric" data-k="h.alunos"></div>
+    <div><label for="h2">Ticket médio (R$/mês)</label><input id="h2" type="number" min="0" inputmode="decimal" data-k="h.ticket"></div>
+    <div><label for="h3">Leads (contatos) por mês</label><input id="h3" type="number" min="0" inputmode="numeric" data-k="h.leads"></div>
+    <div><label for="h4">Custo por lead no anúncio (R$)</label><input id="h4" type="number" min="0" step="0.5" inputmode="decimal" data-k="h.cpl"></div>
+   </div>
+   <div id="rH"></div>
+   <div class="derived" id="dH"></div>
+  </div>
+  <div class="box goal">
+   <h3>meta <em>· dez/2027</em></h3>
+   <div class="f2">
+    <div><label for="m1">Alunos ativos em dez/2027</label><input id="m1" type="number" min="0" inputmode="numeric" data-k="m.meta"></div>
+    <div><label for="m2">Ticket médio alvo (R$/mês)</label><input id="m2" type="number" min="0" inputmode="decimal" data-k="m.ticket"></div>
+   </div>
+   <div id="rM"></div>
+   <button class="copy" id="bCopyRates">Usar as mesmas taxas de hoje</button>
+   <div><label>Peso das matrículas por trimestre (%)</label>
+    <div class="f2" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+     <div><label for="p0">T1</label><input id="p0" type="number" min="0" data-k="m.p.0"></div>
+     <div><label for="p1">T2</label><input id="p1" type="number" min="0" data-k="m.p.1"></div>
+     <div><label for="p2">T3</label><input id="p2" type="number" min="0" data-k="m.p.2"></div>
+     <div><label for="p3">T4</label><input id="p3" type="number" min="0" data-k="m.p.3"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="out">
+  <div class="o or"><small>Matrículas por mês (média)</small><b class="num" id="oN">-</b></div>
+  <div class="o"><small>Leads por mês necessários</small><b class="num" id="oL">-</b></div>
+  <div class="o"><small>Faturamento em dez/2027</small><b class="num" id="oFD">-</b></div>
+  <div class="o"><small>Se nada mudar, em dez/2027</small><b class="num" id="oNo">-</b></div>
+ </div>
+</div></section>
+
+<style>
+.proj{background:var(--card)}
+.chart{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;align-items:end;height:240px;position:relative;margin-top:8px;padding-top:22px}
+.col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.gh{position:absolute;bottom:0;left:0;right:0;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--mut) 28%,transparent)}
+.bar{position:relative;width:62%;border-radius:6px 6px 0 0;background:var(--ink);min-height:2px}
+.col.now .bar{background:var(--mut)}.col.end .bar{background:var(--or)}
+.bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;padding-bottom:2px}
+.gl{position:absolute;left:0;right:0;border-top:2px dashed var(--or);pointer-events:none}.gl em{position:absolute;left:0;top:-20px;font-size:12px;font-style:normal;color:var(--or);font-weight:700}
+.xl{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+.ql{display:grid;grid-template-columns:1fr 3fr 3fr 3fr 3fr;gap:4px;font-size:12px;font-weight:700;text-align:center;margin-top:2px}.ql span{border-top:3px solid var(--or);padding-top:2px}.ql span:first-child{border:0}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut);font-weight:700}
+tfoot td{font-weight:900}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.bar span{display:none}.col.end .bar span,.col.now .bar span{display:block}.xl{font-size:10px}}
+</style>
+<section class="sec band proj" id="projecao"><div class="wrap">
+ <div class="pgrid">
+  <div>
+   <h3>sua base mês a mês</h3>
+   <div class="chart" id="chart" aria-label="Projeção de alunos ativos por mês"></div>
+   <div class="xl" id="xl"></div>
+   <div class="ql"><span></span><span>T1</span><span>T2</span><span>T3</span><span>T4</span></div>
+   <div class="leg"><span><i style="background:var(--ink)"></i>Com o plano</span><span><i style="background:color-mix(in srgb,var(--mut) 28%,transparent)"></i>Se nada mudar</span></div>
+   <div class="tip" id="tipM"></div>
+  </div>
+  <div>
+   <h3>o que gerar em cada trimestre</h3>
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Trimestre</th><th>Alunos no fim</th><th>Matrículas</th><th>Experimentais</th><th>Leads</th><th>Anúncio</th></tr></thead><tbody id="tFun"></tbody><tfoot id="fFun"></tfoot></table></div>
+   <div class="tip" id="tipF"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start}
+.plan.off{opacity:.55}.plan.off textarea,.plan.off .two{display:none}
+.plan .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan h3{font-size:18px}.plan .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan textarea{min-height:96px;resize:vertical}
+.tg{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink);cursor:pointer}.tg input{width:auto;min-height:0;accent-color:var(--or)}
+.flag{font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}.flag.bad{background:var(--or);color:#fff}.flag.good{color:var(--ok)}.flag:empty{display:none}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="sec band" id="ofertas"><div class="wrap">
+ <div class="shead"><span class="n">2</span><div><h2>ofertas que retêm</h2><p class="sub">Plano anual não é desconto, é compromisso com resultado. Marque os planos que você vende e escreva o que o aluno ganha além do preço. Mensal, trimestral e semestral são opcionais.</p></div></div>
+ <div class="plans" id="plans"></div>
+ <div class="out" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="o or"><small>Ticket médio com esse mix</small><b class="num" id="oTk">-</b></div>
+  <div class="o"><small>Alunos em planos de 3 meses ou mais</small><b class="num" id="oLong">-</b></div>
+  <div class="o"><small>Desconto do anual sobre o preço cheio</small><b class="num" id="oDesc">-</b></div>
+ </div>
+ <div class="tip" id="tipO"></div>
+</div></section>
+
+<style>
+.tris{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tri{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.tri header{background:var(--gr);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tri header h3 em{color:var(--or);font-style:normal}.tri header span{font-size:14px;color:#e9e1cc}
+.tri .bd{padding:16px;display:grid;gap:14px}
+.dates{display:flex;flex-wrap:wrap;gap:6px}.dates label{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.dates input{width:auto;min-height:0;accent-color:var(--or)}.dates label:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 12%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:inherit;font-size:13px;border:1.5px dashed var(--or);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.al{list-style:none;padding:0;margin:0;display:grid;gap:6px}.al li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 6px 6px 10px;font-size:15px}.al li b{color:var(--or);margin-right:6px}.al button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:20px;min-width:36px;min-height:36px}
+.addrow{display:flex;gap:8px;margin-top:8px}.addrow .btn{flex:none;padding:8px 14px}.addrow .dd{width:96px;flex:none}
+.tri .k{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+@media(max-width:860px){.tris{grid-template-columns:1fr}}
+@media(max-width:420px){.addrow{flex-wrap:wrap}.addrow .dd{width:100%}}
+</style>
+<section class="sec band" id="trimestres"><div class="wrap">
+ <div class="shead"><span class="n">3</span><div><h2>plano de jogo por trimestre</h2><p class="sub">Para cada trimestre: campanha, retenção, treinamento da equipe e a novidade. Marque as datas sugeridas, adicione as datas que são importantes para você e monte a lista de ações.</p></div></div>
+ <div class="tris" id="tris"></div>
+</div></section>
+
+<style>
+.panel{background:var(--gr);color:#FAF0D7}.panel h2{color:#fff}.panel .sub{color:#cfc7b3}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kpi{background:#2a2927;border-radius:12px;padding:12px 14px}.kpi b{display:block;color:#fff}.kpi small{color:#cfc7b3}
+.msg{min-height:22px;margin-top:10px;color:#ffd2b5;font-size:14px}
+@media(max-width:700px){.sum{grid-template-columns:1fr 1fr}}
+</style>
+<section class="panel band" id="painel"><div class="wrap">
+ <div class="shead"><span class="n">4</span><div><h2>painel do plano</h2><p class="sub">Seu plano em uma página. Baixe o relatório completo em PDF e acompanhe estes números todo mês com a gente.</p></div></div>
+ <div class="sum" id="sum"></div>
+ <h3 style="color:#fff;margin:8px 0 10px">indicadores para olhar todo mês</h3>
+ <div class="kpis" id="kpis"></div>
+ <div class="acts"><button class="btn" id="bPdf">Baixar meu plano completo em PDF</button><button class="btn ghost" id="bCopy" style="color:#fff">Copiar resumo</button></div>
+ <div class="msg" id="msg" role="status"></div>
+ <p style="font-size:13px;color:#a9a294;margin-top:24px">Seus dados ficam salvos só neste navegador. Referências de mercado: ACAD Brasil (evasão), Fitness Business Pro 2024 via Rework (conversão da experimental), Wellhub 2026.</p>
+</div></section>
+
+<style>
+#rep{position:absolute;left:-12000px;top:0;width:794px}
+.pg{width:794px;height:1123px;background:#FAF0D7;color:#343331;font-family:"Mona Sans",Arial,sans-serif;position:relative;overflow:hidden;padding:44px 48px 64px;display:flex;flex-direction:column;gap:18px}
+.pg h1,.pg h2,.pg h3{font-variation-settings:"wdth" 125;font-weight:900;text-transform:lowercase;line-height:1.05;margin:0}
+.pg .top{background:#343331;color:#fff;margin:-44px -48px 0;padding:34px 48px 30px;position:relative;overflow:hidden}
+.pg .top h1{font-size:46px;color:#fff}.pg .top h1 span{color:#FD5F00}.pg .top p{margin:8px 0 0;color:#e9e1cc;font-size:15px}
+.pg .top .eb,.pg .eb{font-size:11px;font-weight:700;letter-spacing:.14em;color:#FD5F00;margin-bottom:8px}
+.pg .strip{height:6px;background:#FD5F00;margin:0 -48px}
+.pg h2{font-size:24px}.pg h2 span{color:#FD5F00}
+.pg .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pg .t{background:#fffaf0;border-radius:12px;padding:12px}.pg .t small{display:block;font-size:11px;color:#6d6a64}.pg .t b{font-size:22px;font-variation-settings:"wdth" 120;font-weight:900}
+.pg .t.or{background:#FD5F00;color:#fff}.pg .t.or small{color:#fff}.pg .t.dk{background:#343331;color:#fff}.pg .t.dk small{color:#cfc7b3}
+.pg table{font-size:12.5px;width:100%;border-collapse:collapse}.pg th{font-size:11px;color:#6d6a64;background:transparent}.pg th,.pg td{padding:7px 6px;border-bottom:1px solid #e3d7bb;text-align:right}.pg th:first-child,.pg td:first-child{text-align:left}.pg tfoot td{font-weight:900;color:#FD5F00;border:0}
+.pg .ch{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;align-items:end;height:170px;position:relative;padding-top:18px}
+.pg .ch .c{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.pg .ch .g{position:absolute;bottom:0;left:0;right:0;background:#e3d7bb;border-radius:4px 4px 0 0}
+.pg .ch .b{position:relative;width:62%;background:#343331;border-radius:4px 4px 0 0}.pg .ch .c.e .b{background:#FD5F00}.pg .ch .c.n .b{background:#9a958b}
+.pg .ch .b span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;padding-bottom:2px;white-space:nowrap}
+.pg .xl2{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;font-size:10px;color:#6d6a64;text-align:center}
+.pg .note{font-size:12px;color:#6d6a64}
+.pg .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pg .pc{background:#fffaf0;border-radius:12px;padding:12px;font-size:12px;display:grid;gap:4px}.pg .pc b.h{font-size:15px}.pg .pc .pr{font-size:20px;font-weight:900;font-variation-settings:"wdth" 120;color:#FD5F00}
+.pg .tq{background:#fffaf0;border-radius:16px;overflow:hidden}
+.pg .tq .hd{background:#343331;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.pg .tq .hd h3{font-size:22px}.pg .tq .hd h3 em{font-style:normal;color:#FD5F00}.pg .tq .hd span{font-size:12px;color:#e9e1cc}
+.pg .tq .bd{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:12.5px}
+.pg .tq .bd div.f{grid-column:1/-1}
+.pg .tq .lb{font-size:10px;font-weight:700;letter-spacing:.1em;color:#FD5F00;margin-bottom:2px}
+.pg .tq ul{margin:0;padding-left:16px}
+.pg .foot{position:absolute;left:48px;right:48px;bottom:22px;display:flex;justify-content:space-between;font-size:10px;color:#6d6a64;font-weight:700;letter-spacing:.08em}
+</style>
+<div id="rep" aria-hidden="true"></div>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const DATES=[
+ [["ano","Ano novo / volta das férias (jan)"],["carn","Carnaval (6 a 10/02)"],["aulas","Volta às aulas (fev)"],["mulher","Dia da Mulher (08/03)"],["pasc","Páscoa (28/03)"],["open","Open de CrossFit (fev-mar)",1]],
+ [["ativ","Dia Mundial da Atividade Física (06/04)"],["maes","Dia das Mães (09/05)"],["inv","Início do inverno (21/06)"],["jun","Festa junina"],["mei","Avaliação de meio de ano"]],
+ [["ferias","Férias escolares (jul)"],["pais","Dia dos Pais (08/08)"],["edf","Dia do Profissional de Ed. Física (01/09)"],["prim","Primavera / projeto verão (22/09)"]],
+ [["cri","Dia das Crianças (12/10)"],["bf","Black Friday (26/11)"],["natal","Confraternização de fim de ano"],["renov","Renovação dos planos anuais"]]
+];
+const MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const TRI=["jan a mar","abr a jun","jul a set","out a dez"];
+const TNOME=["captação e primeira experiência","retenção no inverno","novidade e novos públicos","verão e renovação"];
+const CHIPS={
+ base:["Aula experimental de 7 dias","Campanha traga um amigo","Desafio interno de 30 dias","Evento aberto para a comunidade"],
+ academia:["Programa para quem usa caneta (GLP-1)","Turma 60+ de força","Avaliação física com bioimpedância","Aula coletiva de mobilidade"],
+ lutas:["Turma feminina de defesa pessoal","Turma kids","Graduação / troca de faixa com evento","Seminário com professor convidado"],
+ cross:["Turma de Hyrox / fitness racing","Simulado Hyrox interno","Turma iniciante (on-ramp)","Equipe para competição"],
+ studio:["Pacote pilates + força","Turma de pilates coletivo","Programa para gestantes / pós-parto","Aula de recovery e mobilidade"]
+};
+const RATES={
+ l2e:{lb:"Lead que vira aula experimental",max:100,ch:[10,20,30,40,50],ref:()=>"Confira no seu CRM: experimentais agendadas ÷ leads do mês."},
+ e2m:{lb:"Experimental que vira matrícula",max:100,ch:[19,30,38,50],ref:()=>"Mercado: <b>19%</b> sem acompanhamento, <b>38%</b> com processo estruturado."},
+ ev:{lb:"Evasão mensal (cancelamentos ÷ alunos)",max:15,step:0.5,ch:[3,4,5,7],ref:()=>"Mercado: <b>4% a 7% ao mês</b> (40% a 60% da base por ano)."}
+};
+const PL=["Mensal","Trimestral","Semestral","Anual"];
+const EMPTY=()=>({v:2,nome:"",seg:"academia",ex:false,h:{alunos:"",ticket:"",leads:"",cpl:8,l2e:30,e2m:30,ev:5},m:{meta:"",ticket:"",l2e:30,e2m:30,ev:4,p:[30,20,25,25]},
+ o:PL.map((n,i)=>({n,on:i==0||i==3,pr:"",pc:"",d:""})),
+ t:[0,1,2,3].map(()=>({camp:"",ret:"",trein:"",nov:"",dt:[],cd:[],ac:[]}))});
+const EX=()=>({v:2,nome:"Academia Exemplo",seg:"academia",ex:true,h:{alunos:180,ticket:120,leads:120,cpl:8,l2e:42,e2m:40,ev:5},m:{meta:300,ticket:135,l2e:42,e2m:40,ev:4,p:[30,20,25,25]},
+ o:[{n:"Mensal",on:true,pr:149,pc:40,d:"Acesso livre à musculação e aulas"},{n:"Trimestral",on:true,pr:139,pc:15,d:"1 avaliação física"},{n:"Semestral",on:true,pr:129,pc:15,d:"Avaliação física a cada 3 meses, congelamento de 15 dias"},{n:"Anual",on:true,pr:109,pc:30,d:"Avaliação com bioimpedância a cada 3 meses, 2 sessões com personal, camiseta da comunidade, congelamento de 30 dias, acesso aos desafios e eventos"}],
+ t:[{camp:"Desafio Volta por Cima: 30 dias + experimental de 7 dias",ret:"Ligação na 1ª e 4ª semana de todo aluno novo",trein:"Script de vendas e atendimento no WhatsApp",nov:"Avaliação com bioimpedância",dt:["ano","carn","aulas"],cd:[{d:"15/03",n:"Aniversário de 5 anos da academia"}],ac:["Aula experimental de 7 dias","Campanha traga um amigo"]},
+  {camp:"Dia das Mães: traga a sua mãe treinar de graça por 1 semana",ret:"Desafio de frequência de inverno com ranking",trein:"Acolhimento do aluno novo",nov:"Programa para quem usa caneta (GLP-1)",dt:["ativ","maes","inv"],cd:[],ac:["Programa para quem usa caneta (GLP-1)","Desafio interno de 30 dias"]},
+  {camp:"Lançamento da turma 60+",ret:"Reavaliação física de meio de ano para todos",trein:"Como vender plano anual por valor, não por preço",nov:"Turma 60+ de força",dt:["ferias","pais","edf"],cd:[],ac:["Turma 60+ de força"]},
+  {camp:"Black Friday: anual com bônus de avaliação e personal",ret:"Renovação antecipada dos anuais com presente",trein:"Fechamento do ano e metas 2028",nov:"Projeto verão 2028",dt:["cri","bf","renov"],cd:[],ac:["Evento aberto para a comunidade"]}]});
+const KEY="temporada2027.v2",OLD="temporada2027.v1";
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){try{const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.r){const n=x=>parseFloat(x)||0,r=o.r;S=EMPTY();Object.assign(S,{nome:o.nome||"",seg:o.seg||"academia",ex:!!o.ex});
+ S.h={alunos:r.alunos,ticket:r.ticket,leads:r.leads,cpl:o.f?.cpl??8,l2e:n(r.leads)?Math.round(n(r.exps)/n(r.leads)*100):30,e2m:n(r.exps)?Math.round(n(r.mats)/n(r.exps)*100):30,ev:n(r.alunos)?Math.round(n(r.cancel)/n(r.alunos)*1000)/10:5};
+ S.m={meta:o.m?.meta??"",ticket:o.m?.ticket??"",l2e:o.f?.l2e||S.h.l2e,e2m:o.f?.e2m||S.h.e2m,ev:o.m?.ev===""||o.m?.ev==null?S.h.ev:o.m.ev,p:o.m?.p||[30,20,25,25]};
+ if(Array.isArray(o.o))S.o=o.o.map((p,i)=>({n:PL[i],on:true,pr:p.pr,pc:p.pc,d:p.d||""}));
+ if(Array.isArray(o.t))S.t=o.t.map(t=>({camp:t.camp||"",ret:t.ret||"",trein:t.trein||"",nov:t.nov||"",dt:t.dt||[],cd:[],ac:t.ac||[]}));}}catch(e){}}
+if(!S||!S.h)S=EX();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const v=x=>{const n=parseFloat(x);return isFinite(n)?n:0};
+const brl=n=>isFinite(n)?n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):"-";
+const kbrl=n=>!isFinite(n)?"-":n>=1e6?"R$ "+(n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":n>=1e4?"R$ "+Math.round(n/1e3).toLocaleString("pt-BR")+" mil":brl(n);
+const int=n=>isFinite(n)?Math.round(n).toLocaleString("pt-BR"):"-";
+const pct=(n,d=1)=>isFinite(n)?(n*100).toLocaleString("pt-BR",{maximumFractionDigits:d})+"%":"-";
+const getP=p=>p.split(".").reduce((o,k)=>o?.[k],S);
+const setP=(p,val)=>{const ks=p.split(".");let o=S;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=val};
+
+function calc(){
+ const h=S.h,m=S.m,B0=v(h.alunos),tk0=v(h.ticket),L0=v(h.leads),cpl=v(h.cpl);
+ const l2e0=v(h.l2e)/100,e2m0=v(h.e2m)/100,c0=v(h.ev)/100;
+ const exps0=L0*l2e0,mats0=exps0*e2m0,canc0=B0*c0;
+ const T=v(m.meta),tk1=v(m.ticket)||tk0,l2e=v(m.l2e)/100,e2m=v(m.e2m)/100,c=v(m.ev)/100;
+ const ps=m.p.map(v),pt=ps.reduce((a,b)=>a+b,0)||1,w=[...Array(12)].map((_,i)=>ps[Math.floor(i/3)]/pt/3);
+ const sim=cc=>{const g=1-cc;let D=0;for(let i=1;i<=12;i++)D+=w[i-1]*g**(12-i);return Math.max(0,(T-B0*g**12)/D)};
+ const k=sim(c),kOld=sim(c0),n=w.map(x=>x*k);
+ const base=[B0],nb=[B0];let fatAno=0,fatNo=0;
+ for(let i=1;i<=12;i++){base[i]=base[i-1]*(1-c)+n[i-1];nb[i]=nb[i-1]*(1-c0)+mats0;fatAno+=base[i]*(tk0+(tk1-tk0)*i/12);fatNo+=nb[i]*tk0}
+ const tri=[0,1,2,3].map(q=>{const mt=n.slice(q*3,q*3+3).reduce((a,b)=>a+b,0),ex=e2m?mt/e2m:NaN,ld=l2e?ex/l2e:NaN;return{mt,ex,ld,inv:ld*cpl,end:base[q*3+3]}});
+ const tf=tri.reduce((a,t)=>({mt:a.mt+t.mt,ex:a.ex+t.ex,ld:a.ld+t.ld,inv:a.inv+t.inv}),{mt:0,ex:0,ld:0,inv:0});
+ const o=S.o.map(p=>({...p,pr:v(p.pr),pc:v(p.pc)})),act=o.filter(p=>p.on),opc=act.reduce((a,p)=>a+p.pc,0);
+ const tkMix=opc?act.reduce((a,p)=>a+p.pr*p.pc,0)/opc:NaN,men=o[0].pr;
+ return{B0,tk0,L0,cpl,l2e0,e2m0,c0,exps0,mats0,canc0,fat0:B0*tk0,saldo:mats0-canc0,T,tk1,l2e,e2m,c,k,kOld,n,base,nb,fatAno,fatNo,tri,tf,o,act,opc,tkMix,men,has:B0>0&&T>0};
+}
+
+function rateHTML(pre){return Object.entries(RATES).map(([key,r])=>{const k=pre+"."+key;return `<div class="rate"><label for="${pre}${key}">${r.lb}</label><div class="rrow"><input type="range" min="0" max="${r.max}" step="${r.step||1}" data-k="${k}" aria-label="${r.lb}"><div class="pct"><input id="${pre}${key}" type="number" min="0" max="${r.max}" step="${r.step||1}" inputmode="decimal" data-k="${k}"><span>%</span></div></div><div class="pchips">${r.ch.map(x=>`<button class="pchip" data-set="${k}" data-v="${x}">${String(x).replace(".",",")}%</button>`).join("")}</div><div class="ref">${r.ref()}</div></div>`}).join("")}
+
+function render(){
+ const R=calc(),has=R.has,N=R.tf.mt;
+ $("lvN").textContent=has?int(N/12):"-";$("lvM").textContent=R.T?int(R.T):"-";$("lvF").textContent=has?kbrl(R.fatAno):"-";
+ $("exbar").textContent=S.ex?"Você está vendo a Academia Exemplo (números fictícios). Clique em “Começar o meu plano” para usar os seus.":"";
+ document.querySelectorAll(".pchip").forEach(b=>b.classList.toggle("on",v(getP(b.dataset.set))==v(b.dataset.v)));
+ $("dH").innerHTML=[["Matrículas por mês",int(R.mats0)],["Cancelamentos por mês",int(R.canc0)],["Saldo de alunos por mês",(R.saldo>0?"+":"")+int(R.saldo)],["Faturamento mensal",brl(R.fat0)],["De cada 100 leads, viram alunos",int(R.l2e0*R.e2m0*100)],["Perde da base por ano",pct(1-(1-R.c0)**12,0)]].map(([a,b])=>`<div>${a}<b class="num">${b}</b></div>`).join("");
+ $("oN").textContent=has?int(N/12):"-";$("oL").textContent=has?int(R.tf.ld/12):"-";$("oFD").textContent=has?brl(R.base[12]*R.tk1):"-";$("oNo").textContent=R.B0?int(R.nb[12])+" alunos":"-";
+ const mx=Math.max(R.T,...R.base,...R.nb)||1;
+ $("chart").innerHTML=R.base.map((b,i)=>`<div class="col ${i==0?"now":i==12?"end":""}"><div class="gh" style="height:${R.nb[i]/mx*100}%"></div><div class="bar" style="height:${b/mx*100}%"><span>${int(b)}</span></div></div>`).join("")+(R.T?`<div class="gl" style="bottom:${R.T/mx*218}px"><em>meta ${int(R.T)}</em></div>`:"");
+ $("xl").innerHTML=["hoje",...MESES].map(x=>`<span>${x}</span>`).join("");
+ const eco=(R.kOld-R.k);
+ $("tipM").textContent=!has?"Preencha hoje e a meta para ver a projeção.":R.nb[12]>=R.T?"Mantendo o ritmo de hoje você já passa da meta. Que tal subir a meta?":"Se nada mudar, você termina 2027 com "+int(R.nb[12])+" alunos. Para chegar a "+int(R.T)+", o plano precisa de "+int(N/12)+" matrículas por mês"+(eco>1?", e levar a evasão de "+pct(R.c0)+" para "+pct(R.c)+" poupa cerca de "+int(eco)+" matrículas no ano.":".");
+ $("tFun").innerHTML=R.tri.map((t,i)=>`<tr><td>T${i+1} · ${TRI[i]}</td><td class="num">${int(t.end)}</td><td class="num">${int(t.mt)}</td><td class="num">${int(t.ex)}</td><td class="num">${int(t.ld)}</td><td class="num">${brl(t.inv)}</td></tr>`).join("");
+ $("fFun").innerHTML=`<tr><td>2027</td><td class="num">${int(R.T)}</td><td class="num">${int(R.tf.mt)}</td><td class="num">${int(R.tf.ex)}</td><td class="num">${int(R.tf.ld)}</td><td class="num">${brl(R.tf.inv)}</td></tr>`;
+ $("tipF").textContent=has?(R.tf.ld/12<=R.L0?"Você precisa de "+int(R.tf.ld/12)+" leads por mês e já gera "+int(R.L0)+": o foco é converter e reter.":"Você precisa de "+int(R.tf.ld/12)+" leads por mês e hoje gera "+int(R.L0)+". Faltam cerca de "+int(R.tf.ld/12-R.L0)+" por mês: mais anúncio ou mais conversão."):"";
+ $("oTk").textContent=R.opc?brl(R.tkMix):"-";
+ $("oLong").textContent=R.opc?pct(R.act.filter(p=>p.n!="Mensal").reduce((a,p)=>a+p.pc,0)/R.opc,0):"-";
+ const an=R.o[3];$("oDesc").textContent=R.men&&an.pr?pct(1-an.pr/R.men,0):"-";
+ document.querySelectorAll(".plan").forEach((el,i)=>{const p=R.o[i],d=R.men&&p.pr?1-p.pr/R.men:0,f=el.querySelector(".flag");el.classList.toggle("off",!p.on);
+  if(i==0||!p.on||!p.pr){f.className="flag";f.textContent="";return}
+  const nd=(S.o[i].d||"").split(/[,;\n]/).filter(x=>x.trim().length>2).length;
+  if(d>=0.1&&nd<2){f.className="flag bad";f.textContent=pct(d,0)+" de desconto e quase nenhum diferencial: aqui você está vendendo preço."}
+  else{f.className="flag good";f.textContent=pct(d,0)+" de desconto · "+nd+" diferencia"+(nd==1?"l":"is")}});
+ $("tipO").textContent=R.opc&&Math.abs(R.opc-100)>0.5?"Os percentuais dos planos marcados somam "+int(R.opc)+"%. Ajuste para 100%.":"Regra prática: quanto maior o desconto, mais motivos o aluno precisa ter para ficar o ano todo (acompanhamento, avaliações, comunidade, eventos).";
+ document.querySelectorAll(".tri").forEach((el,q)=>{el.querySelector(".tm").textContent=has?"meta: "+int(R.tri[q].end)+" alunos · "+int(R.tri[q].mt)+" matrículas":TRI[q]});
+ $("sum").innerHTML=[["Alunos hoje",int(R.B0)],["Meta dez/2027",int(R.T)],["Matrículas/mês",has?int(N/12):"-"],["Faturamento 2027",has?kbrl(R.fatAno):"-"]].map(([a,b])=>`<div class="tile"><small>${a}</small><b class="num">${b}</b></div>`).join("");
+ $("kpis").innerHTML=kpiList(R).map(([a,b])=>`<div class="kpi"><small>${a}</small><b class="num">${b}</b></div>`).join("");
+}
+const kpiList=R=>[["Leads por mês",R.has?int(R.tf.ld/12):"-"],["Experimentais por mês",R.has?int(R.tf.ex/12):"-"],["Conversão da experimental",pct(R.e2m,0)],["Evasão mensal máxima",pct(R.c)],["Ticket médio",brl(R.tk1)],["Investimento em anúncio/mês",R.has?brl(R.tf.inv/12):"-"]];
+
+function renderPlans(){
+ $("plans").innerHTML=S.o.map((p,i)=>`<div class="plan"><div class="ph"><h3>${esc(p.n)}</h3>${i==3?'<span class="ref">principal</span>':`<label class="tg"><input type="checkbox" data-on="${i}" ${p.on?"checked":""}>uso este plano</label>`}</div><div class="two"><div><label for="op${i}">${i==0?"Preço cheio/mês (R$)":"Preço/mês (R$)"}</label><input id="op${i}" type="number" min="0" data-k="o.${i}.pr"></div><div><label for="oc${i}">% da base</label><input id="oc${i}" type="number" min="0" max="100" data-k="o.${i}.pc"></div></div><div><label for="od${i}">${i?"Diferenciais (separe por vírgula)":"O que inclui"}</label><textarea id="od${i}" data-k="o.${i}.d"></textarea></div><div class="flag"></div></div>`).join("");
+}
+function renderTris(){
+ const ch=[...CHIPS.base,...(CHIPS[S.seg]||[])];
+ $("tris").innerHTML=S.t.map((t,q)=>`<article class="tri"><header><h3><span style="text-transform:none">T${q+1}</span> <em>·</em> ${TNOME[q]}</h3><span class="tm"></span></header><div class="bd">
+ <div><label for="tc${q}">Campanha principal</label><input id="tc${q}" data-k="t.${q}.camp"></div>
+ <div><label for="tr${q}">Ação de retenção</label><input id="tr${q}" data-k="t.${q}.ret"></div>
+ <div><label for="tt${q}">Treinamento da equipe</label><input id="tt${q}" data-k="t.${q}.trein"></div>
+ <div><label for="tn${q}">Novidade (formato ou público)</label><input id="tn${q}" data-k="t.${q}.nov"></div>
+ <div><div class="k">Datas importantes</div><div class="dates">${DATES[q].filter(d=>!d[2]||S.seg=="cross").map(([id,l])=>`<label><input type="checkbox" data-q="${q}" data-d="${id}" ${t.dt.includes(id)?"checked":""}>${l}</label>`).join("")}</div>
+  <ul class="al" style="margin-top:8px">${t.cd.map((c,j)=>`<li><span><b>${esc(c.d)}</b>${esc(c.n)}</span><button aria-label="Remover data" data-q="${q}" data-rmd="${j}">×</button></li>`).join("")}</ul>
+  <div class="addrow"><input class="dd" id="tdd${q}" placeholder="dd/mm" aria-label="Data T${q+1}"><input id="tdn${q}" placeholder="Outra data importante para você" aria-label="Ocasião T${q+1}"><button class="btn" data-addd="${q}">Adicionar</button></div></div>
+ <div><div class="k">Ações do trimestre</div><ul class="al">${t.ac.map((a,j)=>`<li><span>${esc(a)}</span><button aria-label="Remover ação" data-q="${q}" data-rm="${j}">×</button></li>`).join("")}</ul>
+ <div class="addrow"><input id="ta${q}" placeholder="Escreva uma ação" aria-label="Nova ação T${q+1}"><button class="btn" data-add="${q}">Adicionar</button></div>
+ <div class="chips" style="margin-top:8px">${ch.filter(c=>!t.ac.includes(c)).map(c=>`<button class="chip" data-q="${q}" data-chip="${esc(c)}">+ ${esc(c)}</button>`).join("")}</div></div>
+ </div></article>`).join("");
+}
+function fill(){document.querySelectorAll("[data-k]").forEach(el=>{const x=getP(el.dataset.k);el.value=x??""})}
+function all(){$("rH").innerHTML=rateHTML("h");$("rM").innerHTML=rateHTML("m");renderPlans();renderTris();fill();render()}
+const relist=()=>{save();renderTris();fill();render()};
+
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset.k;if(!k)return;
+ const isN=el.type=="number"||el.type=="range";setP(k,isN?(el.value===""?"":el.valueAsNumber):el.value);
+ document.querySelectorAll(`[data-k="${k}"]`).forEach(o=>{if(o!==el)o.value=getP(k)??""});
+ save();if(k=="seg"){renderTris();fill()}render()});
+document.addEventListener("change",e=>{const el=e.target;
+ if(el.dataset.d){const t=S.t[el.dataset.q];t.dt=el.checked?[...t.dt,el.dataset.d]:t.dt.filter(x=>x!=el.dataset.d);save()}
+ if(el.dataset.on){S.o[+el.dataset.on].on=el.checked;save();render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=b.dataset.q;
+ if(b.dataset.set){setP(b.dataset.set,+b.dataset.v);document.querySelectorAll(`[data-k="${b.dataset.set}"]`).forEach(o=>o.value=b.dataset.v);save();render()}
+ else if(b.dataset.chip!=null){S.t[q].ac.push(b.dataset.chip);relist()}
+ else if(b.dataset.rm!=null){S.t[q].ac.splice(+b.dataset.rm,1);relist()}
+ else if(b.dataset.rmd!=null){S.t[q].cd.splice(+b.dataset.rmd,1);relist()}
+ else if(b.dataset.add!=null){const i=$("ta"+b.dataset.add),x=i.value.trim();if(x){S.t[b.dataset.add].ac.push(x);relist()}}
+ else if(b.dataset.addd!=null){const z=b.dataset.addd,d=$("tdd"+z).value.trim(),n=$("tdn"+z).value.trim();if(d||n){S.t[z].cd.push({d,n});relist()}}});
+document.addEventListener("keydown",e=>{if(e.key!="Enter")return;const id=e.target.id||"";
+ if(id.startsWith("ta")){e.preventDefault();document.querySelector(`[data-add="${id.slice(2)}"]`)?.click()}
+ if(id.startsWith("tdn")||id.startsWith("tdd")){e.preventDefault();document.querySelector(`[data-addd="${id.slice(3)}"]`)?.click()}});
+$("bEx").onclick=()=>{S=EX();save();all()};
+$("bNew").onclick=()=>{S=EMPTY();save();all();$("nome").focus()};
+$("bCopyRates").onclick=()=>{["l2e","e2m","ev"].forEach(k=>S.m[k]=S.h[k]);save();fill();render()};
+
+const datesOf=q=>{const x=S.t[q];return[...DATES[q].filter(d=>x.dt.includes(d[0])).map(d=>d[1]),...x.cd.map(c=>[c.d,c.n].filter(Boolean).join(" · "))]};
+function resumo(){const R=calc(),N=R.tf.mt,L=[];
+ L.push("TEMPORADA 2027 - "+(S.nome||"Meu negócio"),"","HOJE: "+int(R.B0)+" alunos | ticket "+brl(R.tk0)+" | evasão "+pct(R.c0)+"/mês | "+int(R.mats0)+" matrículas/mês | faturamento "+brl(R.fat0)+"/mês",
+ "META DEZ/2027: "+int(R.T)+" alunos | ticket "+brl(R.tk1)+" | evasão máx. "+pct(R.c)+"/mês","Plano: "+int(N/12)+" matrículas/mês, "+int(R.tf.ld/12)+" leads/mês | Faturamento 2027: "+brl(R.fatAno),"Se nada mudar: "+int(R.nb[12])+" alunos em dez/2027","");
+ R.tri.forEach((t,q)=>{const x=S.t[q];L.push("T"+(q+1)+" ("+TRI[q]+") - meta "+int(t.end)+" alunos | "+int(t.mt)+" matrículas | "+int(t.ld)+" leads | "+brl(t.inv)+" em anúncio");
+  [["Campanha",x.camp],["Retenção",x.ret],["Equipe",x.trein],["Novidade",x.nov]].forEach(([a,b])=>b&&L.push("  "+a+": "+b));
+  const ds=datesOf(q);if(ds.length)L.push("  Datas: "+ds.join("; "));if(x.ac.length)L.push("  Ações: "+x.ac.join("; "));L.push("")});
+ L.push("PLANOS:");R.o.forEach((p,i)=>p.on&&p.pr&&L.push("  "+p.n+": "+brl(p.pr)+"/mês, "+int(p.pc)+"% da base"+(S.o[i].d?" - "+S.o[i].d:"")));
+ return L.join("\n")}
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(resumo());$("msg").textContent="Resumo copiado. Cole no WhatsApp ou no seu bloco de notas."}catch(e){$("msg").textContent="Não deu para copiar aqui. Tente o botão de PDF."}};
+
+function pages(){const R=calc(),N=R.tf.mt,nm=esc(S.nome||"Meu negócio"),mx=Math.max(R.T,...R.base,...R.nb)||1;
+ const foot=n=>`<div class="foot"><span>MAIS ALUNOS · MARKETING ESPORTIVO</span><span>TEMPORADA 2027 · ${nm.toUpperCase()} · ${n}</span></div>`;
+ const tile=(a,b,c="")=>`<div class="t ${c}"><small>${a}</small><b>${b}</b></div>`;
+ const p1=`<div class="pg"><div class="top"><div class="eb">PLANO 2027</div><h1>temporada <span>2027</span></h1><p>${nm} · o plano do ano da virada, trimestre por trimestre</p></div><div class="strip"></div>
+ <div class="tiles">${tile("Alunos hoje",int(R.B0))}${tile("Meta dez/2027",int(R.T),"dk")}${tile("Matrículas por mês",int(N/12),"or")}${tile("Faturamento 2027",kbrl(R.fatAno))}</div>
+ <h2>a curva do <span>ano</span></h2>
+ <div><div class="ch">${R.base.map((b,i)=>`<div class="c ${i==0?"n":i==12?"e":""}"><div class="g" style="height:${R.nb[i]/mx*100}%"></div><div class="b" style="height:${b/mx*100}%"><span>${[0,3,6,9,12].includes(i)?int(b):""}</span></div></div>`).join("")}</div><div class="xl2">${["hoje",...MESES].map(x=>`<span>${x}</span>`).join("")}</div>
+ <p class="note" style="margin-top:6px">Barras escuras: com o plano. Sombra bege: se nada mudar (termina em ${int(R.nb[12])} alunos).</p></div>
+ <h2>hoje × <span>meta</span></h2>
+ <table><thead><tr><th></th><th>Hoje (2026)</th><th>Meta 2027</th></tr></thead><tbody>
+ <tr><td>Alunos ativos</td><td>${int(R.B0)}</td><td>${int(R.T)}</td></tr><tr><td>Ticket médio</td><td>${brl(R.tk0)}</td><td>${brl(R.tk1)}</td></tr>
+ <tr><td>Faturamento mensal</td><td>${brl(R.fat0)}</td><td>${brl(R.base[12]*R.tk1)}</td></tr><tr><td>Matrículas por mês</td><td>${int(R.mats0)}</td><td>${int(N/12)}</td></tr>
+ <tr><td>Leads por mês</td><td>${int(R.L0)}</td><td>${int(R.tf.ld/12)}</td></tr><tr><td>Lead que vira experimental</td><td>${pct(R.l2e0,0)}</td><td>${pct(R.l2e,0)}</td></tr>
+ <tr><td>Experimental que vira matrícula</td><td>${pct(R.e2m0,0)}</td><td>${pct(R.e2m,0)}</td></tr><tr><td>Evasão mensal</td><td>${pct(R.c0)}</td><td>${pct(R.c)}</td></tr></tbody></table>${foot(1)}</div>`;
+ const act=R.o.map((p,i)=>({...p,d:S.o[i].d})).filter(p=>p.on&&p.pr);
+ const p2=`<div class="pg"><div class="eb">O PLANO EM NÚMEROS</div><h2>o que gerar em <span>cada trimestre</span></h2>
+ <table><thead><tr><th>Trimestre</th><th>Alunos no fim</th><th>Matrículas</th><th>Experimentais</th><th>Leads</th><th>Anúncio</th></tr></thead><tbody>${R.tri.map((t,i)=>`<tr><td>T${i+1} · ${TRI[i]}</td><td>${int(t.end)}</td><td>${int(t.mt)}</td><td>${int(t.ex)}</td><td>${int(t.ld)}</td><td>${brl(t.inv)}</td></tr>`).join("")}</tbody><tfoot><tr><td>2027</td><td>${int(R.T)}</td><td>${int(R.tf.mt)}</td><td>${int(R.tf.ex)}</td><td>${int(R.tf.ld)}</td><td>${brl(R.tf.inv)}</td></tr></tfoot></table>
+ <h2>indicadores para olhar <span>todo mês</span></h2><div class="tiles" style="grid-template-columns:repeat(3,1fr)">${kpiList(R).map(([a,b],i)=>tile(a,b,i==0?"or":"")).join("")}</div>
+ <h2>ofertas que <span>retêm</span></h2><div class="tiles" style="grid-template-columns:repeat(3,1fr)">${tile("Ticket médio do mix",R.opc?brl(R.tkMix):"-","dk")}${tile("Desconto do anual",R.men&&R.o[3].pr?pct(1-R.o[3].pr/R.men,0):"-")}${tile("Planos que você vende",act.length)}</div>
+ <div class="cards">${act.map(p=>`<div class="pc"><b class="h">${esc(p.n)}</b><span class="pr">${brl(p.pr)}<span style="font-size:11px;color:#6d6a64;font-weight:700"> /mês · ${int(p.pc)}% da base</span></span><span>${esc(p.d)||"—"}</span></div>`).join("")}</div>${foot(2)}</div>`;
+ const tq=q=>{const t=R.tri[q],x=S.t[q],ds=datesOf(q);return `<div class="tq"><div class="hd"><h3><span style="text-transform:none">T${q+1}</span> <em>·</em> ${TNOME[q]}</h3><span>${TRI[q]} · meta ${int(t.end)} alunos · ${int(t.mt)} matrículas · ${int(t.ld)} leads · ${brl(t.inv)}</span></div><div class="bd">
+ <div><div class="lb">CAMPANHA</div>${esc(x.camp)||"—"}</div><div><div class="lb">RETENÇÃO</div>${esc(x.ret)||"—"}</div><div><div class="lb">EQUIPE</div>${esc(x.trein)||"—"}</div><div><div class="lb">NOVIDADE</div>${esc(x.nov)||"—"}</div>
+ <div><div class="lb">DATAS IMPORTANTES</div>${ds.length?`<ul>${ds.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:"—"}</div>
+ <div><div class="lb">AÇÕES</div>${x.ac.length?`<ul>${x.ac.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:"—"}</div></div></div>`};
+ return{fixed:[p1,p2],tq,foot};
+}
+const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){}})();
+$("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relatório…";
+ try{if(!window.html2canvas)await load("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  if(!window.jspdf)await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  try{await document.fonts.ready}catch(e){}
+  const P=pages(),rep=$("rep");rep.innerHTML="";const els=[];
+  const add=h=>{rep.insertAdjacentHTML("beforeend",h);const el=rep.lastElementChild;els.push(el);return el};
+  P.fixed.forEach(add);
+  let q=0,n=3;while(q<4){const el=add(`<div class="pg"><div class="eb">PLANO DE JOGO</div><h2>trimestre a <span>trimestre</span></h2>${P.tq(q)}${q<3?P.tq(q+1):""}${P.foot(n)}</div>`);
+   if(q<3&&el.scrollHeight>1123){el.remove();els.pop();add(`<div class="pg"><div class="eb">PLANO DE JOGO</div><h2>trimestre a <span>trimestre</span></h2>${P.tq(q)}${P.foot(n)}</div>`);q+=1}else q+=2;n++}
+  const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"a4"});
+  for(let i=0;i<els.length;i++){m.textContent="Gerando página "+(i+1)+" de "+els.length+"…";
+   const cv=await html2canvas(els[i],{scale:2,backgroundColor:"#FAF0D7",useCORS:true,logging:false,width:794,height:1123,windowWidth:794});
+   if(i)d.addPage();d.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)}
+  rep.innerHTML="";
+  const blob=d.output("blob"),fn="Plano Temporada 2027 - "+(S.nome||"meu negocio").replace(/[^\p{L}\d .-]/gu,"").trim()+".pdf";
+  if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else m.textContent="O download não está disponível nesta visualização. Use “Copiar resumo”.";
+ }catch(e){$("rep").innerHTML="";m.textContent=e?.code=="declined"?"Download cancelado.":"Não foi possível gerar o PDF agora. Use “Copiar resumo”."}};
+all();
+}
+</script>
+</body>
+</html>
