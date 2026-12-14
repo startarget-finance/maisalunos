@@ -55,7 +55,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 <svg class="sw" viewBox="0 0 520 420" aria-hidden="true"><path d="M520 40C380 60 250 150 210 420" fill="none" stroke="#FD5F00" stroke-width="2"/><path d="M520 90C400 110 300 190 270 420" fill="none" stroke="#FD5F00" stroke-width="1" opacity=".6"/><path d="M520 0C420 0 330 40 300 110C360 60 440 40 520 40Z" fill="#FD5F00"/></svg>
 <div class="wrap hgrid">
  <div>
-  <div class="tag">Mais Alunos · Workshop</div>
+  <div class="tag">Mais Alunos</div>
   <h1>temporada <span>2027</span></h1>
   <p>O plano do ano da virada, trimestre por trimestre. Faça o raio-x de hoje, defina a meta e o planejador projeta o resto com você.</p>
   <div class="meta2">
@@ -459,8 +459,8 @@ function pages(){const R=calc(),N=R.tf.mt,nm=esc(S.nome||"Meu negócio"),mx=Math
 const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 let dl=null;(async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}})();
 $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relatório…";
- try{if(!window.html2canvas)await load("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
-  if(!window.jspdf)await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ try{if(!window.html2canvas)await load("html2canvas.min.js");
+  if(!window.jspdf)await load("jspdf.umd.min.js");
   try{await document.fonts.ready}catch(e){}
   const P=pages(),rep=$("rep");rep.innerHTML="";const els=[];
   const add=h=>{rep.insertAdjacentHTML("beforeend",h);const el=rep.lastElementChild;els.push(el);return el};
