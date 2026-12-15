@@ -30,6 +30,26 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 </style>
 </head>
 <body>
+<style>
+.iab{position:sticky;top:0;z-index:20;background:var(--or);color:#fff;padding:12px max(5vw,16px);font-size:15px;line-height:1.4}
+.iab[hidden]{display:none}
+.iab b{display:block;font-size:16px;margin-bottom:4px}
+.iab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.iab .btn{background:#fff;color:var(--gr);border-color:#fff;min-height:40px;padding:8px 14px}
+.iab .btn.ghost{background:transparent;color:#fff}
+.iab .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#fff;font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+.pdfalt{margin-top:14px;padding:14px;border:2px solid var(--or);border-radius:14px;color:#FAF0D7}
+.pdfalt[hidden]{display:none}
+.pdfalt .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pdfalt a.btn{text-decoration:none;display:inline-flex;align-items:center}
+</style>
+<div class="iab" id="iab" hidden role="region" aria-label="Aviso sobre o navegador">
+ <button class="x" id="iabX" aria-label="Fechar aviso">×</button>
+ <b>Abra no navegador antes de preencher</b>
+ <span id="iabTxt">Você está no navegador do Instagram/Facebook. Por aqui o PDF pode não baixar e o que você preencher não fica salvo depois.</span>
+ <div class="row"><a class="btn" id="iabOpen" href="#">Abrir no navegador</a><button class="btn ghost" id="iabCopy">Copiar link</button></div>
+ <div id="iabHelp" style="font-size:13px;margin-top:8px;opacity:.95"></div>
+</div>
 
 <style>
 .hero{background:var(--gr);color:#FAF0D7;position:relative;overflow:hidden}
@@ -237,6 +257,7 @@ tfoot td{font-weight:900}
  <div class="kpis" id="kpis"></div>
  <div class="acts"><button class="btn" id="bPdf">Baixar meu plano completo em PDF</button><button class="btn ghost" id="bCopy" style="color:#fff">Copiar resumo</button></div>
  <div class="msg" id="msg" role="status"></div>
+ <div class="pdfalt" id="pdfAlt" hidden><b id="pdfAltT">O download não começou?</b> <span id="pdfAltS">Use uma destas opções:</span><div class="row" id="pdfAltRow"></div><div id="pdfAltHelp" style="font-size:13px;margin-top:8px;color:#d9d0bd"></div></div>
  <p style="font-size:13px;color:#a9a294;margin-top:24px">Seus dados ficam salvos só neste navegador. Referências de mercado: ACAD Brasil (evasão), Fitness Business Pro 2024 via Rework (conversão da experimental), Wellhub 2026.</p>
 </div></section>
 
@@ -457,6 +478,29 @@ function pages(){const R=calc(),N=R.tf.mt,nm=esc(S.nome||"Meu negócio"),mx=Math
  return{fixed:[p1,p2],tq,foot};
 }
 const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA);
+const IAB=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Pinterest|LinkedInApp|Twitter/i.test(UA)||(ANDROID&&/; wv\)/.test(UA));
+const MOBILE=IOS||ANDROID;
+const urlExterno=()=>{const u=location.href.replace(/#.*$/,"");return ANDROID?"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(u)+";end":IOS?"x-safari-"+u:u};
+if(IAB){const b=$("iab");b.hidden=false;$("iabOpen").href=urlExterno();
+ $("iabHelp").textContent=IOS?"Se o botão não abrir o Safari: toque nos ⋯ (ou no ícone de compartilhar) no canto da tela e escolha “Abrir no navegador externo”.":"Se o botão não abrir o Chrome: toque nos ⋮ no canto da tela e escolha “Abrir no Chrome” ou “Abrir no navegador”.";
+ $("iabX").onclick=()=>{b.hidden=true};
+ $("iabCopy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href.replace(/#.*$/,""));$("iabCopy").textContent="Link copiado"}catch(e){$("iabCopy").textContent="Não deu para copiar"}}}
+let pdfUrl=null;
+function entregarPdf(blob,fn,m){
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(blob);
+ if(!IAB){const a=document.createElement("a");a.href=pdfUrl;a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+ m.textContent=IAB?"PDF pronto. Escolha abaixo como salvar.":"PDF baixado. Confira a pasta de downloads.";
+ if(!MOBILE&&!IAB)return;
+ const row=$("pdfAltRow"),file=(()=>{try{return new File([blob],fn,{type:"application/pdf"})}catch(e){return null}})();
+ row.innerHTML="";
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement("button");s.className="btn";s.textContent=IOS?"Salvar ou enviar o PDF":"Compartilhar / salvar o PDF";
+  s.onclick=async()=>{try{await navigator.share({files:[file],title:fn})}catch(e){if(e&&e.name!=="AbortError")m.textContent="Não deu para compartilhar. Tente “Abrir o PDF”."}};row.appendChild(s)}
+ const o=document.createElement("a");o.className="btn"+(row.children.length?" ghost":"");o.style.color="#fff";o.href=pdfUrl;o.target="_blank";o.rel="noopener";o.textContent="Abrir o PDF";if(!IAB)o.download=fn;row.appendChild(o);
+ if(IAB){const e=document.createElement("a");e.className="btn ghost";e.style.color="#fff";e.href=urlExterno();e.textContent="Abrir no navegador";row.appendChild(e)}
+ $("pdfAltHelp").textContent=IAB?"O navegador do Instagram/Facebook às vezes bloqueia downloads. Se nada funcionar, abra esta página no "+(IOS?"Safari":"Chrome")+" e gere o PDF de novo.":(IOS?"No iPhone, o PDF abre na tela: toque em compartilhar e em “Salvar em Arquivos”.":"");
+ if(IAB){$("pdfAltT").textContent="Seu PDF está pronto.";$("pdfAltS").textContent="Toque para abrir e salvar:"}
+ $("pdfAlt").hidden=false}
 let dl=null;(async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}})();
 $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relatório…";
  try{if(!window.html2canvas)await load("html2canvas.min.js");
@@ -473,7 +517,7 @@ $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relat
    if(i)d.addPage();d.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89)}
   rep.innerHTML="";
   const blob=d.output("blob"),fn="Plano Temporada 2027 - "+(S.nome||"meu negocio").replace(/[^\p{L}\d .-]/gu,"").trim()+".pdf";
-  if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else{const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent="PDF baixado. Confira a pasta de downloads."}
+  if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else{entregarPdf(blob,fn,m)}
  }catch(e){$("rep").innerHTML="";m.textContent=e?.code=="declined"?"Download cancelado.":"Não foi possível gerar o PDF agora. Use “Copiar resumo”."}};
 all();
 }
