@@ -336,6 +336,11 @@ if(!S){try{const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.r){const n=x=>p
  S.m={meta:o.m?.meta??"",ticket:o.m?.ticket??"",l2e:o.f?.l2e||S.h.l2e,e2m:o.f?.e2m||S.h.e2m,ev:o.m?.ev===""||o.m?.ev==null?S.h.ev:o.m.ev,p:o.m?.p||[30,20,25,25]};
  if(Array.isArray(o.o))S.o=o.o.map((p,i)=>({n:PL[i],on:true,pr:p.pr,pc:p.pc,d:p.d||""}));
  if(Array.isArray(o.t))S.t=o.t.map(t=>({camp:t.camp||"",ret:t.ret||"",trein:t.trein||"",nov:t.nov||"",dt:t.dt||[],cd:[],ac:t.ac||[]}));}}catch(e){}}
+// Dados vindos do link do Claude (#s=...): abre já preenchido para baixar o PDF.
+let VEIO=false;
+try{const h=location.hash.match(/^#s=([\w-]+)$/);if(h){const j=JSON.parse(decodeURIComponent(escape(atob(h[1].replace(/-/g,"+").replace(/_/g,"/")))));
+ if(j&&j.h){S=j;VEIO=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
 if(!S||!S.h)S=EX();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -502,7 +507,13 @@ function entregarPdf(blob,fn,m){
  if(IAB){$("pdfAltT").textContent="Seu PDF está pronto.";$("pdfAltS").textContent="Toque para abrir e salvar:"}
  $("pdfAlt").hidden=false}
 let dl=null;(async()=>{try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){dl=null}})();
-$("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relatório…";
+const GH="https://startarget-finance.github.io/maisalunos/planejador-temporada-2027/";
+const linkGH=()=>GH+"#s="+btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+$("bPdf").onclick=async()=>{const m=$("msg");
+ if(window.claude||location.hostname.endsWith("claude.ai")||location.hostname.endsWith("claudeusercontent.com")){
+  const u=linkGH(),a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  m.innerHTML='Abrimos o seu plano numa nova aba, já preenchido. Lá é só clicar em “Baixar” de novo. Não abriu? <a href="'+u+'" target="_blank" rel="noopener" style="color:#FD5F00;font-weight:700">Clique aqui</a>.';return}
+ m.textContent="Montando o seu relatório…";
  try{if(!window.html2canvas)await load("html2canvas.min.js");
   if(!window.jspdf)await load("jspdf.umd.min.js");
   try{await document.fonts.ready}catch(e){}
@@ -520,6 +531,7 @@ $("bPdf").onclick=async()=>{const m=$("msg");m.textContent="Montando o seu relat
   if(dl){await dl.save({filename:fn,data:blob});m.textContent="PDF salvo."}else{entregarPdf(blob,fn,m)}
  }catch(e){$("rep").innerHTML="";m.textContent=e?.code=="declined"?"Download cancelado.":"Não foi possível gerar o PDF agora. Use “Copiar resumo”."}};
 all();
+if(VEIO){const m0=$("msg");m0.textContent="Seus dados vieram junto. Clique em “Baixar meu plano completo em PDF”.";setTimeout(()=>$("bPdf").scrollIntoView({behavior:"smooth",block:"center"}),400)}
 }
 </script>
 </body>
