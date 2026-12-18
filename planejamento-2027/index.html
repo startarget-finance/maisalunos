@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Já planejou o seu 2027?</title>
-<meta name="x-resumo" content="Página de venda do Planejamento 2027 por R$ 47 (de R$ 197) para donos de academia: vídeo, calculadora de matrículas, passo a passo, o que vem no acesso, garantia de 7 dias, prévia do PDF e perguntas frequentes. Os botões levam ao checkout. Visual grafite, laranja e creme com letras largas.">
+<meta name="x-resumo" content="Página de venda do Planejamento 2027 por R$ 47 (de R$ 197) para donos de academia: aula gravada com o Jeremi e o planejador, vídeo, calculadora de matrículas, passo a passo, o que vem no acesso, garantia de 7 dias, prévia do PDF e perguntas frequentes. Os botões levam ao checkout. Visual grafite, laranja e creme com letras largas.">
 <meta name="description" content="Dono de academia, já planejou o seu 2027? Planeje o seu ano em 4 passos, com aulas e o planejador, por R$ 47.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
@@ -25,7 +25,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:clamp(21px,2.2vw,26px)}p{margin
 .btn.k{background:var(--k);color:#fff}.btn:hover{filter:brightness(1.08)}
 .btn svg{flex:none}
 a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--k);outline-offset:3px}.dark a:focus-visible{outline-color:#fff}
-.dark{background:var(--g);color:#fff}.org{background:var(--o);color:var(--k)}
+.dark{background:var(--g);color:#fff}
+.tag2{display:inline-block;background:var(--g);color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:6px 14px;margin-bottom:14px}.org{background:var(--o);color:var(--k)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -39,9 +40,13 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(
 .hero p{font-size:clamp(18px,1.6vw,20px);color:#EDE6D6;max-width:34em;margin:24px 0 30px}
 .hero small{display:block;font-size:15px;color:#CFC7B3;margin-top:16px}
 .preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:-6px 0 26px!important;font-size:22px!important;color:#EDE6D6!important}.preco s{color:#CFC7B3}.preco b{font-size:clamp(40px,4.6vw,56px);font-stretch:125%;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1}.preco span{flex-basis:100%;font-size:16px;color:#CFC7B3}
-.vid{justify-self:center;width:min(100%,330px);background:#111;border-radius:34px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:var(--g)}
-@media(max-width:820px){.hero>svg{display:none}.hg{grid-template-columns:1fr}.vid{width:min(82vw,320px)}}
+.stack{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:4/5;margin:0}
+.stack .pg{position:absolute;right:-6%;top:4%;width:62%;height:auto;border-radius:10px;transform:rotate(7deg);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.stack .ph{position:absolute;left:0;bottom:0;width:78%;transform:rotate(-3deg)}
+.stack .ph img{display:block;width:100%;height:auto;border-radius:24px;border:6px solid #FAF0D7;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.stack .chip{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--o);color:var(--k);font-weight:800;font-size:15px;border-radius:99px;padding:10px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.stack .chip2{position:absolute;right:-2%;top:-2%;background:#fff;color:var(--k);font-weight:800;font-size:14px;border-radius:99px;padding:8px 14px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+@media(max-width:820px){.hero>svg{display:none}.hg{grid-template-columns:1fr}.stack{width:min(78vw,320px);margin:10px auto 26px}}
 </style>
 <header class="dark band hero">
 <svg viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#FD5F00"><path d="M560 720C760 640 1020 480 1220 60" stroke-width="2"/><path d="M640 720C840 660 1060 540 1220 170" stroke-width="1" opacity=".6"/></svg>
@@ -49,12 +54,41 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(
 <div class="top"><img src="logo-escuro.png" alt="Mais Alunos, marketing esportivo" width="900" height="283"></div>
 <div class="hg">
 <div><p class="eb">dono de academia,</p><h1>já planejou <span>o seu 2027?</span></h1>
-<p>Planeje o ano da sua academia em 4 passos, com aulas e o Planejador Temporada 2027. Você coloca os seus números, define a meta e sai com as matrículas, os leads e as ações de cada trimestre, tudo em PDF.</p>
+<p>Uma aula gravada com o Jeremi, da Mais Alunos, mais o Planejador Temporada 2027. Você assiste, preenche junto e sai com o ano da sua academia planejado: meta, matrículas por mês e as ações de cada trimestre, tudo em PDF.</p>
 <p class="preco">de <s>R$ 197</s> por <b>R$ 47</b><span>menos que a mensalidade de 1 aluno</span></p>
 <a class="btn" id="cta1" href="#oferta" data-checkout>Quero planejar meu 2027 por R$ 47 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
 <small>Pagamento único no Pix ou no cartão. Acesso na hora e garantia de 7 dias.</small></div>
-<div class="vid"><video controls playsinline preload="metadata" poster="capa-video.jpg" src="video.mp4" aria-label="Vídeo de 40 segundos sobre o planejamento 2027"></video></div>
+<figure class="stack" aria-label="Aula gravada com o Jeremi e o plano em PDF">
+<img class="pg" src="pdf-1.jpg" alt="Página 1 do plano em PDF" width="700" height="990">
+<div class="ph"><img src="jeremi.jpg" alt="Jeremi, fundador da Mais Alunos" width="800" height="920"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F1E1C"/><path d="M10 8l6 4-6 4z" fill="#FD5F00"/></svg>aula gravada com o Jeremi</span></div>
+<span class="chip2">+ planejador + plano em PDF</span>
+</figure>
 </div></div></header>
+
+<style>
+.aula{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,6vw,80px);align-items:center}
+.ben{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.ben li{border-top:2px solid var(--l);padding-top:16px}.ben h3{font-size:clamp(19px,1.8vw,22px);margin-bottom:6px}.ben p{color:var(--m);font-size:16px}
+.ben .n{display:inline-block;font-weight:900;font-stretch:125%;color:var(--o);font-size:15px;margin-bottom:6px}
+.vid{justify-self:center;width:min(100%,300px);background:#111;border-radius:34px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:var(--g)}
+.vcap{text-align:center;font-size:15px;color:var(--m);margin-top:12px}
+@media(max-width:860px){.aula{grid-template-columns:1fr}.ben{grid-template-columns:1fr}}
+</style>
+<section class="band" id="aula"><div class="w aula">
+<div><span class="tag2">a aula</span><h2>uma aula para planejar o ano junto com você</h2>
+<p style="margin-top:18px;max-width:40em">O Jeremi abre o planejador e preenche etapa por etapa com uma academia de exemplo. Você assiste, pausa e faz o seu ao mesmo tempo.</p>
+<ul class="ben">
+<li><span class="n">01</span><h3>o que muda em 2027</h3><p>Evasão, captação mais cara e os públicos que estão chegando: 60+, quem usa caneta para emagrecer, mulheres e crianças nas lutas.</p></li>
+<li><span class="n">02</span><h3>a meta virando número</h3><p>Quantas matrículas, experimentais e leads a sua meta pede em cada mês, e quanto a evasão custa.</p></li>
+<li><span class="n">03</span><h3>ofertas que seguram o aluno</h3><p>Como montar o plano anual com motivos para ficar, e não só com desconto.</p></li>
+<li><span class="n">04</span><h3>o plano de cada trimestre</h3><p>Campanha, retenção, treino da equipe e novidade, com exemplos para academia, luta, box e studio.</p></li>
+<li><span class="n">05</span><h3>no seu ritmo</h3><p>Assista quando quiser, pause para preencher e volte sempre que precisar revisar o plano.</p></li>
+<li><span class="n">06</span><h3>sai com o PDF pronto</h3><p>No fim da aula, você baixa o plano completo para mostrar à equipe.</p></li>
+</ul>
+<p style="margin-top:32px"><a class="btn" href="#oferta" data-checkout>Quero a aula e o planejador por R$ 47</a></p></div>
+<div><div class="vid"><video controls playsinline preload="metadata" poster="capa-video.jpg" src="video.mp4" aria-label="Vídeo de 40 segundos mostrando o planejador sendo preenchido"></video></div><p class="vcap">O planejador em ação, em 40 segundos</p></div>
+</div></section>
 
 <style>
 .pain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px)}
@@ -125,13 +159,12 @@ a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(
 .box .de{font-size:20px;color:#CFC7B3}.box .por{font-size:clamp(64px,8vw,96px);font-stretch:125%;font-weight:900;line-height:1;letter-spacing:-.03em;margin:6px 0 4px}.box .por small{font-size:.35em;letter-spacing:0;font-weight:800;margin-right:6px}
 .box p{color:#EDE6D6}.box .btn{width:100%;margin:24px 0 18px}
 .gar{display:flex;gap:14px;align-items:flex-start;border-top:1px solid #5E594F;padding-top:18px;font-size:16px;color:#EDE6D6}.gar svg{flex:none}
-.tag2{display:inline-block;background:var(--g);color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:6px 14px;margin-bottom:14px}
 @media(max-width:820px){.of{grid-template-columns:1fr}.box{position:static}}
 </style>
 <section class="band" id="oferta"><div class="w of">
 <div><span class="tag2">o que você recebe</span><h2>tudo para sair com o seu 2027 planejado</h2>
 <ul>
-<li><b>Aulas com o passo a passo</b><span>O Jeremi mostra o que muda no mercado em 2027 e como preencher cada etapa do plano.</span></li>
+<li><b>Aula gravada com o Jeremi</b><span>O mercado em 2027 e o preenchimento do plano, etapa por etapa, para você fazer junto.</span></li>
 <li><b>Planejador Temporada 2027</b><span>Meta, ofertas e os 4 trimestres. As contas são automáticas.</span></li>
 <li><b>O seu plano completo em PDF</b><span>Quatro páginas prontas para imprimir e mostrar para a equipe.</span></li>
 <li><b>Exemplo preenchido</b><span>A Academia Exemplo, para você ver como fica antes de começar.</span></li>
@@ -166,8 +199,9 @@ details{border-top:2px solid var(--l)}details:last-child{border-bottom:2px solid
 </div></div>
 <div class="faq"><h2>dúvidas comuns</h2><div>
 <details open><summary>Quanto custa?</summary><p>R$ 47, pagamento único, no Pix ou no cartão. O valor normal é R$ 197.</p></details>
-<details><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à área de alunos, com as aulas, o planejador e os materiais.</p></details>
-<details><summary>Quem monta o plano?</summary><p>Você mesmo, em 4 passos, seguindo as aulas.</p></details>
+<details><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à área de alunos, com a aula gravada, o planejador e os materiais.</p></details>
+<details><summary>Como é a aula?</summary><p>Uma aula gravada com o Jeremi. Ele mostra o que muda no mercado em 2027 e preenche o planejador etapa por etapa. Você assiste quando quiser e faz o seu junto.</p></details>
+<details><summary>Quem monta o plano?</summary><p>Você mesmo, em 4 passos, seguindo a aula.</p></details>
 <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso dentro desse prazo e devolvemos 100% do valor.</p></details>
 <details><summary>Quanto tempo leva?</summary><p>Reserve uns 40 minutos com os seus números em mãos. Dá para parar e continuar depois no mesmo aparelho e navegador.</p></details>
 <details><summary>Preciso saber mexer em planilha?</summary><p>Não. Você escreve os números e clica nas opções. As contas são automáticas, e há um exemplo preenchido para você ver como fica.</p></details>
